@@ -101,13 +101,13 @@ test("a postcode with two rounds returns both to choose from", () => {
 test("calendar weeks match the council's 2026 leaflets", () => {
   const b = brownDates({ calendar: "B", day: "FRIDAY" });
   assert.equal(b[0], "2026-03-06"); // W/C 2 Mar
-  assert.equal(b.at(-1), "2026-12-11"); // W/E 11 Dec
+  assert.equal(b.at(-1), "2026-11-27"); // W/E 27 Nov (reissued 24 Nov)
   assert.ok(b.includes("2026-10-02"));
   assert.ok(!b.includes("2026-10-09"));
 
   const a = brownDates({ calendar: "A", day: "MONDAY" });
   assert.equal(a[0], "2026-02-23");
-  assert.equal(a.at(-1), "2026-11-30"); // W/E 4 Dec
+  assert.equal(a.at(-1), "2026-11-16"); // W/E 20 Nov (reissued 24 Nov)
 
   const c = brownDates({ calendar: "C", day: "MONDAY" });
   assert.deepEqual([c[0], c.at(-1)], ["2026-02-23", "2026-11-16"]); // W/E 20 Nov
@@ -131,9 +131,10 @@ test("a brown day that differs from the other bins is its own collection", () =>
 });
 
 test("brown is not added past the council's horizon or the season", () => {
-  const late = { "2026-12-10": ["Green"], "2026-12-17": ["Grey"] };
-  assert.deepEqual(datesOn(upcoming(late, new Date(2026, 11, 1), { calendar: "B", day: "THURSDAY" })), [
-    "2026-12-10 Green+Brown", "2026-12-17 Grey",
+  // B's last week is w/c 23 Nov (reissued leaflet); nothing brown after it.
+  const late = { "2026-11-26": ["Green"], "2026-12-03": ["Grey"], "2026-12-10": ["Green"] };
+  assert.deepEqual(datesOn(upcoming(late, new Date(2026, 10, 25), { calendar: "B", day: "THURSDAY" })), [
+    "2026-11-26 Green+Brown", "2026-12-03 Grey", "2026-12-10 Green",
   ]);
   assert.deepEqual(datesOn(upcoming({ "2027-03-04": ["Green"] }, new Date(2027, 2, 1), { calendar: "B", day: "THURSDAY" })), [
     "2027-03-04 Green",
@@ -175,7 +176,7 @@ test("collectedAt is 9am local on the day", () => {
 });
 
 test("rounds are described for the popup", () => {
-  assert.equal(describeRound({ calendar: "B", day: "FRIDAY" }), "Fridays, Calendar B (fortnightly, 2 Mar to 11 Dec)");
+  assert.equal(describeRound({ calendar: "B", day: "FRIDAY" }), "Fridays, Calendar B (fortnightly, 2 Mar to 27 Nov)");
 });
 
 test("the evening before, the next collection is tomorrow's", () => {

@@ -37,9 +37,9 @@ Chrome may sometimes ask whether to keep developer-mode extensions. Keep it.
   up in the council's
   [garden waste street list](https://www.bromsgrove.gov.uk/residents/my-place/bins-and-recycling/garden-waste-service/garden-waste-collection-dates-2026/),
   which gives each street's brown bin day and calendar:
-  - Calendar A: fortnightly, w/c 23 Feb to w/e 4 Dec
-  - Calendar B: fortnightly, w/c 2 Mar to w/e 11 Dec
-  - Calendar C (3 streets, Redditch's round): the same weeks as A, ending w/e 20 Nov
+  - Calendar A: fortnightly, w/c 23 Feb to w/e 20 Nov
+  - Calendar B: fortnightly, w/c 2 Mar to w/e 27 Nov
+  - Calendar C (3 streets, Redditch's round): the same weeks as A
 
   The brown day can differ from your other bins, and it's shown as its own
   collection when it does. If a street isn't in the list, setup asks which bin

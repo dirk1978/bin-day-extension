@@ -11,11 +11,13 @@ export const GARDEN_STREETS_URL =
 
 // Brown bin weeks from the council's 2026 leaflets: fortnightly, from the
 // week commencing `first` to the week commencing `last` (both Mondays).
-// A and C share weeks; C is Redditch's calendar for 3 border streets and
-// stops earlier. Update these, and GARDEN_STREETS_URL, each January.
+// A and C share weeks (C is Redditch's calendar for 3 border streets). The
+// council reissued the A and B leaflets on 24 Nov 2026, ending the season two
+// weeks early: A and C now both end w/e 20 Nov, B w/e 27 Nov.
+// Update these, and GARDEN_STREETS_URL, each January.
 export const GARDEN_CALENDARS = {
-  A: { first: "2026-02-23", last: "2026-11-30", label: "fortnightly, 23 Feb to 4 Dec" },
-  B: { first: "2026-03-02", last: "2026-12-07", label: "fortnightly, 2 Mar to 11 Dec" },
+  A: { first: "2026-02-23", last: "2026-11-16", label: "fortnightly, 23 Feb to 20 Nov" },
+  B: { first: "2026-03-02", last: "2026-11-23", label: "fortnightly, 2 Mar to 27 Nov" },
   C: { first: "2026-02-23", last: "2026-11-16", label: "fortnightly, 23 Feb to 20 Nov" },
 };
 
@@ -210,7 +212,7 @@ export function collectedAt(isoDay) {
   return at;
 }
 
-/** "Fridays, Calendar B (fortnightly, 2 Mar to 11 Dec)". */
+/** "Fridays, Calendar B (fortnightly, 2 Mar to 27 Nov)". */
 export function describeRound(round) {
   if (!round) return "";
   const day = round.day.charAt(0) + round.day.slice(1).toLowerCase();
